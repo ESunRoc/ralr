@@ -29,7 +29,7 @@
 #' @importFrom dplyr %>% across bind_rows desc distinct everything full_join group_by group_split pick rename_with vars
 #' @importFrom utils combn
 #' @importFrom tidyr pivot_longer pivot_wider
-#' @importFrom stats qnorm xtabs
+#' @importFrom stats qnorm xtabs var
 #' @importFrom purrr reduce
 #' @importFrom stringr str_detect str_replace
 #' 

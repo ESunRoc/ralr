@@ -19,16 +19,18 @@ find_nda_pairwise <- function(M, n1, n2, alpha = 0.05, n_theta = 180, theta = se
   z <- qnorm(1-alpha/2)
   sin_theta <- sin(theta); cos_theta <- cos(theta)
   
-  Xbar <- colMeans(M[1:n1,]); Ybar <- colMeans(M[(n1+1):(n1+n2),])
+  Xobs <- M[1:n1, , drop = FALSE]; Yobs <- M[(n1+1):(n1+n2), , drop = FALSE]
+  Xbar <- colMeans(Xobs); Ybar <- colMeans(Yobs)
+  
+  # Delta-method SE of atan(Ybar/Xbar), using the sample variance of each mean
+  Xobs_var <- apply(Xobs, 2, var) / n1; Yobs_var <- apply(Yobs, 2, var)/n2
+  se_D <- sqrt((Ybar^2 * Xobs_var + Xbar^2 * Yobs_var) / (Xbar^2 + Ybar^2)^2)
   
   which_comps_within <- matrix(ncol = ncol(M), nrow = n_theta)
   
   for(k in 1:n_theta){
     D_k <- atan(Ybar/Xbar) - theta[k]
-    se_Dk_num <- sqrt(n1*Xbar * n2^2*Ybar^2 * (1-Xbar) + n1^2*Xbar^2 * n2*Ybar * (1-Ybar))
-    se_Dk_denom <- (n1^2*Xbar^2 + n2^2*Ybar^2)
-    
-    which_comps_within[k,] <- (abs(D_k) <= z*(se_Dk_num/se_Dk_denom))
+    which_comps_within[k,] <- (abs(D_k) <= z*se_D)
   }
   
   theta_idmax <- which.max(rowSums(which_comps_within))

@@ -19,6 +19,7 @@ importFrom(dplyr,
 importFrom(purrr,reduce)
 importFrom(stats,
   qnorm,
+  var,
   xtabs
 )
 importFrom(stringr,
